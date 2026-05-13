@@ -966,39 +966,53 @@ section {
 .timeline {
   position: relative;
   margin-top: 64px;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .timeline-line {
   position: absolute;
-  left: 50%;
+  left: 23px;
   top: 0; bottom: 0;
   width: 1px;
   background: linear-gradient(180deg, transparent, var(--cyan-dim), transparent);
-  transform: translateX(-50%);
 }
 
 .timeline-items {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 24px;
+  padding-left: 0;
 }
 
 .timeline-item {
-  display: grid;
-  grid-template-columns: 1fr 60px 1fr;
-  align-items: center;
-  gap: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
 }
 
-.timeline-item:nth-child(even) .timeline-content { grid-column: 3; }
-.timeline-item:nth-child(even) .timeline-empty { grid-column: 1; }
-.timeline-item:nth-child(even) .timeline-dot { grid-column: 2; }
+.timeline-dot {
+  flex-shrink: 0;
+  width: 46px;
+  display: flex;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.timeline-dot-inner {
+  width: 16px; height: 16px;
+  background: linear-gradient(135deg, var(--blue), var(--cyan));
+  border-radius: 50%;
+  box-shadow: 0 0 16px rgba(6,200,224,0.5);
+}
 
 .timeline-content {
+  flex: 1;
   background: var(--white-08);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 24px;
+  padding: 22px 24px;
   transition: border-color 0.25s;
 }
 
@@ -1018,19 +1032,7 @@ section {
   line-height: 1.6;
 }
 
-.timeline-dot {
-  display: flex;
-  justify-content: center;
-}
-
-.timeline-dot-inner {
-  width: 16px; height: 16px;
-  background: linear-gradient(135deg, var(--blue), var(--cyan));
-  border-radius: 50%;
-  box-shadow: 0 0 16px rgba(6,200,224,0.5);
-}
-
-.timeline-empty { }
+.timeline-empty { display: none; }
 
 /* ── MISMA ── */
 .misma {
@@ -1569,12 +1571,7 @@ footer {
   .prova-stats { grid-template-columns: repeat(2, 1fr); }
   .custom-grid, .integ-grid, .parceria-grid, .roi-grid { grid-template-columns: 1fr 1fr; }
   .footer-inner { grid-template-columns: 1fr 1fr; }
-  .timeline-line { left: 24px; }
-  .timeline-item { grid-template-columns: 44px 1fr; }
-  .timeline-item:nth-child(even) .timeline-content { grid-column: 2; }
-  .timeline-item:nth-child(even) .timeline-empty { display: none; }
-  .timeline-item:nth-child(even) .timeline-dot { grid-column: 1; }
-  .timeline-empty { display: none; }
+
 }
 
 @media (max-width: 768px) {
@@ -1986,15 +1983,13 @@ footer {
     <div class="timeline-line"></div>
     <div class="timeline-items">
       <div class="timeline-item reveal">
+        <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
         <div class="timeline-content">
           <div class="timeline-content-title">01 — Kit de Implantação</div>
           <div class="timeline-content-text">Documentação física, licenças e manuais compartilhando as melhores práticas do escopo. Tudo formalizado antes do início.</div>
         </div>
-        <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
-        <div class="timeline-empty"></div>
       </div>
       <div class="timeline-item reveal">
-        <div class="timeline-empty"></div>
         <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
         <div class="timeline-content">
           <div class="timeline-content-title">02 — Cronograma Pactuado</div>
@@ -2002,15 +1997,13 @@ footer {
         </div>
       </div>
       <div class="timeline-item reveal">
+        <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
         <div class="timeline-content">
           <div class="timeline-content-title">03 — Laudo Intermediário</div>
           <div class="timeline-content-text">Raio-x técnico aos 50% do cronograma para garantir a precisão do rumo. Ajustes antes de qualquer desvio crítico.</div>
         </div>
-        <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
-        <div class="timeline-empty"></div>
       </div>
       <div class="timeline-item reveal">
-        <div class="timeline-empty"></div>
         <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
         <div class="timeline-content">
           <div class="timeline-content-title">04 — Termo de Aceite Fiscal</div>
@@ -2018,12 +2011,11 @@ footer {
         </div>
       </div>
       <div class="timeline-item reveal">
+        <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
         <div class="timeline-content">
           <div class="timeline-content-title">05 — Laudo Final</div>
           <div class="timeline-content-text">Documento unificador revisado pela diretoria executiva para encerramento seguro e formal do projeto.</div>
         </div>
-        <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
-        <div class="timeline-empty"></div>
       </div>
     </div>
   </div>
